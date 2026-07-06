@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DMD 5261 Embryology I & II INBDE 4-Team Quiz</title>
+<style>
+:root{
+  --bg1:#e9f7ef; --bg2:#e7f3fb; --navy:#0f2a44; --blue:#1f78a8; --green:#2f9d69;
+  --leaf:#78b957; --mint:#dff5e7; --aqua:#dff4fb; --cream:#fff8df; --rose:#fff1f1;
+  --gold:#f3bc48; --red:#d65353; --ink:#14212b; --muted:#60707c; --line:#cfdfe8;
+  --shadow:0 14px 35px rgba(15,42,68,.14);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);
+  min-height:100vh;background:linear-gradient(130deg,var(--bg1),var(--bg2));overflow-x:hidden;
+}
+body:before, body:after{content:"🔬 🦠 🧫 🧬";position:fixed;z-index:-1;opacity:.18;font-size:42px;animation:floatCells 18s linear infinite;left:4%;top:80%;letter-spacing:18px;}
+body:after{left:58%;top:92%;animation-duration:23s;animation-delay:-8s;}
+@keyframes floatCells{0%{transform:translateY(0) rotate(0deg)}100%{transform:translateY(-120vh) rotate(360deg)}}
+header{background:linear-gradient(135deg,#0f2a44,#1f78a8);color:white;padding:28px 24px 30px;position:relative;overflow:hidden}
+header:after{content:"🦷 🧬 🦠 🔬 🧫";position:absolute;right:24px;bottom:14px;font-size:34px;opacity:.28;letter-spacing:14px}
+h1{margin:0;font-size:clamp(28px,4vw,48px);line-height:1.05}.subtitle{max-width:1100px;color:#eaf7ff;margin:10px 0 0;font-size:17px}
+.wrap{max-width:1250px;margin:auto;padding:18px}.topbar{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:stretch}.card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:999px;background:var(--navy);color:white;padding:10px 15px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(15,42,68,.18)}.btn.secondary{background:var(--green)}.btn.gold{background:#b97800}.btn.light{background:white;color:var(--navy);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}
+select{border:1px solid var(--line);border-radius:999px;padding:10px 12px;background:white;font-weight:700;color:var(--navy)}
+.teamGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.team{border:2px solid var(--line);border-radius:18px;background:white;padding:14px;text-align:center;position:relative;overflow:hidden}.team.active{border-color:var(--gold);box-shadow:0 0 0 4px rgba(243,188,72,.25)}.team h3{margin:4px 0;color:var(--navy)}.score{font-size:36px;font-weight:900;color:var(--green)}.team .icon{font-size:34px}.team .small{font-size:12px;color:var(--muted)}
+.progressWrap{display:flex;align-items:center;justify-content:space-between;gap:12px}.plant{font-size:58px;filter:drop-shadow(0 6px 8px rgba(47,157,105,.2));transition:.3s}.bar{height:16px;background:#edf5f9;border-radius:999px;overflow:hidden;border:1px solid var(--line);flex:1}.barFill{height:100%;width:0%;background:linear-gradient(90deg,var(--leaf),var(--blue));transition:.45s;border-radius:999px}.metric{font-weight:900;color:var(--navy);white-space:nowrap}
+.quizCard{margin-top:16px}.meta{display:flex;gap:8px;flex-wrap:wrap}.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;background:#edf7f1;border:1px solid #ccebd8;padding:6px 10px;font-size:12px;font-weight:800;color:#1d6c48}.pill.blue{background:#e8f5fd;border-color:#c5e8f8;color:#145f88}.pill.gold{background:#fff2ca;border-color:#f4d47a;color:#8c5d00}.question{font-size:clamp(20px,2.4vw,30px);font-weight:900;line-height:1.22;color:var(--navy);margin:14px 0}.caseBox{background:#f5fbff;border-left:6px solid var(--blue);border-radius:14px;padding:13px 14px;margin:8px 0;color:#263849}.answers{display:grid;grid-template-columns:repeat(2,minmax(230px,1fr));gap:12px;margin-top:14px}.answer{background:white;border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;cursor:pointer;font-weight:750;min-height:72px;transition:.15s}.answer:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,42,68,.11)}.answer.correct{border-color:var(--green);background:#e7f8ee}.answer.incorrect{border-color:var(--red);background:#fff0f0}.answer.disabled{pointer-events:none}.feedback{display:none;border-radius:16px;margin-top:14px;padding:14px;background:#f3f7fa;border-left:6px solid var(--green)}.feedback.bad{border-left-color:var(--red)}
+.teamPick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.pick{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px;cursor:pointer;font-weight:900;color:var(--navy)}.pick.active{background:var(--gold);color:#4b3000;border-color:#ba820b}.timerBox{display:flex;align-items:center;gap:10px}.timer{font-size:36px;font-weight:950;color:var(--navy);min-width:70px;text-align:center}.timer.low{color:var(--red);animation:pulse .7s infinite alternate}@keyframes pulse{to{transform:scale(1.08)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer;color:var(--navy)}.tab.active{background:var(--navy);color:white}.panel{display:none}.panel.active{display:block}.reviewGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.mini h3{margin:0 0 8px;color:var(--navy)}.mini ul{margin:8px 0 0;padding-left:22px}.mini li{margin:5px 0}.leaderboard{width:100%;border-collapse:collapse}.leaderboard th,.leaderboard td{border:1px solid var(--line);padding:10px;text-align:left}.leaderboard th{background:var(--navy);color:white}.badge{display:none;margin-top:18px;padding:22px;border-radius:22px;background:linear-gradient(135deg,#fff8df,#e6f8ed);border:2px solid var(--gold);text-align:center;box-shadow:var(--shadow)}.badge .big{font-size:56px}.badge h2{margin:6px 0;color:var(--navy)}.celebrateLeaf{position:fixed;top:-40px;z-index:99;font-size:28px;animation:fall 3.6s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+.footerNote{color:var(--muted);font-size:13px;margin-top:14px}.hidden{display:none}.printOnly{display:none}@media(max-width:840px){.topbar{grid-template-columns:1fr}.teamGrid,.answers,.teamPick{grid-template-columns:1fr 1fr}}@media(max-width:560px){.teamGrid,.answers,.teamPick{grid-template-columns:1fr}header:after{display:none}}@media print{.controls,.tabs,.teamPick,.answers,.btn,.topbar{display:none}.panel,.feedback,.badge{display:block}.card{box-shadow:none;break-inside:avoid}.printOnly{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🦷 DMD 5261 Embryology I & II INBDE 4-Team Quiz</h1>
+  <p class="subtitle">Applied, case-based review for D1 dental students: pregenesis, teratology, fertilization, cleavage, gastrulation, neural crest cells, body folding, tongue, stomodeum, nasal cavity, and palatogenesis.</p>
+</header>
+<div class="wrap">
+  <div class="topbar">
+    <div class="card">
+      <h2>Game setup 🔬🦠🧬</h2>
+      <p>Select a team, difficulty, and topic. Teams earn points for correct answers. The class plant grows from <strong>🌱 → 🌿 → 🌳</strong> as correct answers accumulate.</p>
+      <div class="controls">
+        <select id="difficulty" onchange="newQuestion()">
+          <option value="All">All difficulty levels</option>
+          <option value="Foundational">Foundational</option>
+          <option value="Applied">Applied</option>
+          <option value="Challenge">Challenge</option>
+        </select>
+        <select id="topic" onchange="newQuestion()"><option value="All">All topics</option></select>
+        <button class="btn secondary" onclick="newQuestion()">Next Question</button>
+        <button class="btn gold" onclick="startTimer(45)">45s Timer</button>
+        <button class="btn light" onclick="resetGame()">Reset Game</button>
+      </div>
+      <div class="teamPick" id="teamPick"></div>
+    </div>
+    <div class="card">
+      <div class="progressWrap">
+        <div class="plant" id="plant">🌱</div>
+        <div class="bar"><div class="barFill" id="barFill"></div></div>
+        <div class="metric"><span id="correctCount">0</span>/<span id="goalCount">24</span></div>
+      </div>
+      <div class="timerBox"><span>Timer:</span><span class="timer" id="timer">--</span><span class="small">Use for team buzz-in rounds.</span></div>
+      <div class="badge" id="badge"><div class="big">🔬🧪🧬</div><h2>Junior Dental Embryologist Badge</h2><p>Excellent work. Your team mastered core D1 embryology concepts and applied them to dental clinical scenarios.</p></div>
+    </div>
+  </div>
+
+  <div class="teamGrid" id="teamGrid"></div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showPanel('game',this)">Live Quiz</button>
+    <button class="tab" onclick="showPanel('review',this)">High-Yield Review</button>
+    <button class="tab" onclick="showPanel('board',this)">Leaderboard</button>
+    <button class="tab" onclick="showPanel('teacher',this)">Instructor Mode</button>
+  </div>
+
+  <section id="game" class="panel active">
+    <div class="card quizCard">
+      <div class="meta" id="meta"></div>
+      <div class="caseBox" id="caseBox"></div>
+      <div class="question" id="questionText"></div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </section>
+
+  <section id="review" class="panel">
+    <div class="reviewGrid">
+      <div class="card mini"><h3>🌱 Embryology I: Must Know</h3><ul><li>Pregenesis includes gametogenesis, ovulation, fertilization, and early embryonic development.</li><li>Fertilization occurs in the ampulla of the uterine tube.</li><li>Cleavage is mitotic division without growth: “grow later, divide now.”</li><li>Morula: day 3–4 solid ball; blastocyst: day 4–5 with trophoblast, inner cell mass, and blastocoel.</li><li>Week 2 forms epiblast, hypoblast, amniotic cavity, and yolk sac.</li><li>Week 3 gastrulation forms ectoderm, mesoderm, and endoderm.</li><li>Week 4 neurulation and neural crest migration begin craniofacial relevance.</li></ul></div>
+      <div class="card mini"><h3>🧬 Teratology & Dental Relevance</h3><ul><li>Before implantation: all-or-none period.</li><li>Weeks 3–8: critical organogenesis window.</li><li>Palate risk period: weeks 6–10.</li><li>Teeth risk period: weeks 14–16.</li><li>Meiosis nondisjunction can cause Turner syndrome, trisomy 21, or Klinefelter syndrome.</li><li>Dental teratogens include tetracyclines, valproic acid/phenytoin, retinoids, alcohol, and excess fluoride exposure.</li></ul></div>
+      <div class="card mini"><h3>🦠 Embryology II: Must Know</h3><ul><li>Neural crest cells arise from ectoderm at neural folds and undergo EMT.</li><li>Neural crest forms odontoblasts, dental pulp, cementoblasts/cementum, PDL, alveolar bone, and craniofacial nerves.</li><li>Enamel is not neural crest-derived; it comes from oral ectoderm/enamel organ.</li><li>Body folding occurs end of week 3 through week 4 and creates the 3D embryo and primitive gut tube.</li><li>Stomodeum appears around week 4, bounded by frontonasal, maxillary, and mandibular prominences.</li></ul></div>
+      <div class="card mini"><h3>🦷 Oral/Nasal & Palate</h3><ul><li>Oronasal membrane rupture occurs around week 6–7 and creates primitive choanae.</li><li>Choanal atresia can be an emergency in newborns, especially bilateral.</li><li>Primary palate forms from medial nasal prominences/intermaxillary segment.</li><li>Secondary palate forms from maxillary prominences during weeks 7–10.</li><li>Palatal shelf elevation is high-yield at week 8; fusion completes by week 10.</li><li>Pierre Robin sequence: micrognathia → glossoptosis → blocked palatal elevation → U-shaped cleft palate.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="board" class="panel"><div class="card"><h2>Leaderboard 🏆</h2><table class="leaderboard" id="leaderboard"></table></div></section>
+
+  <section id="teacher" class="panel">
+    <div class="card"><h2>Instructor Mode</h2><p>Use this as a live classroom game for four breakout areas. Suggested flow: assign teams, project the question, allow 30–45 seconds, then select the team’s answer. Award +1 for correct answers. Ask the winning team to explain the embryologic mechanism.</p><ul><li><strong>Foundational:</strong> retrieval and definitions.</li><li><strong>Applied:</strong> clinical embryology and dental relevance.</li><li><strong>Challenge:</strong> differential reasoning and integrated anatomy.</li></ul><p class="footerNote">The original prompt used general biology emojis such as 🌱, 🦠, 🧫, and 🧬. This version preserves those visual elements but reframes the content for Dental D1/INBDE embryology.</p></div>
+  </section>
+</div>
+<script>
+const teams=[{name:'Team Enamel',icon:'🦷',score:0,streak:0},{name:'Team Dentin',icon:'🦴',score:0,streak:0},{name:'Team Pulp',icon:'❤️',score:0,streak:0},{name:'Team Crest',icon:'🧬',score:0,streak:0}];
+let currentTeam=0,currentQ=null,answered=false,correctTotal=0,asked=new Set(),timerInt=null,secondsLeft=0,goal=24;
+const Q=[
+{topic:'Pregenesis',difficulty:'Foundational',case:'A D1 student is reviewing events before fertilization.',stem:'Which sequence best represents the four stages of pregenesis emphasized in the lecture?',opts:['Gastrulation → neurulation → folding → palatogenesis','Gametogenesis → ovulation → fertilization → early embryonic development','Cleavage → compaction → morula → gastrulation','Neural crest migration → palatal fusion → eruption → root formation'],ans:1,exp:'Pregenesis includes gametogenesis, ovulation, fertilization, and early embryonic development.'},
+{topic:'Pregenesis',difficulty:'Applied',case:'A patient asks why chromosomal abnormalities can occur even before pregnancy is recognized.',stem:'Which event is the most direct source of Turner syndrome, trisomy 21, or Klinefelter syndrome?',opts:['Failure of enamel rod formation','Meiotic nondisjunction during gametogenesis','Failure of palatal shelf apoptosis','Delayed eruption after birth'],ans:1,exp:'Errors in meiosis, especially nondisjunction, can produce abnormal chromosome number.'},
+{topic:'Teratology',difficulty:'Foundational',case:'A patient was exposed to a harmful agent before implantation.',stem:'Which concept best describes the first 2 weeks after fertilization?',opts:['All-or-none period','Palatal fusion period','Tooth mineralization period','Neural crest-exclusive period'],ans:0,exp:'Before implantation, severe damage often results in embryonic loss, while surviving embryos may develop normally.'},
+{topic:'Teratology',difficulty:'Applied',case:'A pregnant dental patient asks when embryos are most vulnerable to structural defects.',stem:'Which period is most critical for organogenesis and major structural anomalies?',opts:['Weeks 3–8','Weeks 14–16 only','After birth','Only week 1'],ans:0,exp:'Weeks 3–8 are the major organogenesis window and are highly vulnerable to teratogens.'},
+{topic:'Teratology',difficulty:'Challenge',case:'A student wants to connect teratogen timing to dental structures.',stem:'A teratogen exposure during weeks 14–16 is most likely to affect which developing structure emphasized in Embryology I?',opts:['Teeth','Heart looping only','Primitive streak formation','Oropharyngeal membrane rupture'],ans:0,exp:'The lecture identifies teeth as having a key developmental risk period around weeks 14–16.'},
+{topic:'Fertilization',difficulty:'Foundational',case:'A patient asks where fertilization normally occurs.',stem:'What is the usual site of fertilization?',opts:['Uterine cavity','Ampulla of the uterine tube','Cervix','Ovary cortex'],ans:1,exp:'The ampulla of the uterine tube is the usual site where sperm meets the oocyte.'},
+{topic:'Fertilization',difficulty:'Applied',case:'A fertilized egg implants outside the uterus, commonly in the tube.',stem:'Which diagnosis is being described?',opts:['Ectopic pregnancy','Hydatidiform eruption','Cleft palate','Dentinogenesis imperfecta'],ans:0,exp:'Ectopic pregnancy is implantation outside the uterus, commonly in the fallopian tube.'},
+{topic:'Cleavage',difficulty:'Foundational',case:'A zygote divides into smaller blastomeres without increasing total size.',stem:'What is this process called?',opts:['Cleavage','Gastrulation','Palatal fusion','Neurulation'],ans:0,exp:'Cleavage is rapid mitotic division without growth: cell number increases but overall size does not.'},
+{topic:'Cleavage',difficulty:'Applied',case:'An embryo reaches 8–16 cells around day 3 and blastomeres tightly adhere.',stem:'What process is occurring?',opts:['Compaction','Implantation','Folding','Cavitation only'],ans:0,exp:'Compaction occurs around the 8–16 cell stage when loose blastomeres adhere tightly.'},
+{topic:'Morula/Blastocyst',difficulty:'Foundational',case:'A day 3–4 embryo is a solid ball of cells.',stem:'Which term best describes this embryo?',opts:['Blastocyst','Morula','Bilaminar disc','Neural tube'],ans:1,exp:'The morula is a solid ball of blastomeres around day 3–4.'},
+{topic:'Morula/Blastocyst',difficulty:'Applied',case:'A day 4–5 embryo becomes hollow, with an outer trophoblast layer and inner cell mass.',stem:'Which structure has formed?',opts:['Blastocyst','Primitive streak','Palatal shelf','Pharyngeal arch'],ans:0,exp:'The blastocyst contains trophoblast, blastocoel, and inner cell mass.'},
+{topic:'Week 2',difficulty:'Foundational',case:'A student is asked to name the classic week-of-2 structures.',stem:'Which list is most accurate?',opts:['Epiblast, hypoblast, amniotic cavity, yolk sac','Neural tube, palate, tongue, dental lamina','Enamel, dentin, pulp, cementum','Maxilla, mandible, zygoma, palate'],ans:0,exp:'Week 2 includes the bilaminar disc and extraembryonic structures such as amniotic cavity and yolk sac.'},
+{topic:'Week 2',difficulty:'Challenge',case:'A question asks which layer ultimately forms the embryo proper and all three germ layers.',stem:'Which structure is the best answer?',opts:['Hypoblast','Epiblast','Trophoblast','Blastocoel'],ans:1,exp:'The epiblast gives rise to ectoderm, mesoderm, and endoderm during gastrulation.'},
+{topic:'Gastrulation',difficulty:'Foundational',case:'A flat embryonic disc becomes trilaminar.',stem:'Which three germ layers form during gastrulation?',opts:['Enamel, dentin, pulp','Cortex, medulla, capsule','Ectoderm, mesoderm, endoderm','Trophoblast, blastocoel, zona pellucida'],ans:2,exp:'Gastrulation forms ectoderm, mesoderm, and endoderm.'},
+{topic:'Gastrulation',difficulty:'Applied',case:'A D1 student asks why gastrulation is clinically important.',stem:'Which statement best explains its significance?',opts:['It establishes all future tissue foundations and body axes','It completes root formation','It creates the neonatal line','It produces the final occlusion'],ans:0,exp:'Gastrulation establishes the germ layers and body axes, making it foundational for organogenesis.'},
+{topic:'Germ Layers',difficulty:'Applied',case:'A tooth-development question asks for enamel origin.',stem:'Which embryologic source gives rise to enamel?',opts:['Oral ectoderm/enamel organ','Neural crest-derived dental papilla','Dental follicle','Endodermal pouch'],ans:0,exp:'Enamel is derived from oral ectoderm through the enamel organ and ameloblast lineage.'},
+{topic:'Germ Layers',difficulty:'Applied',case:'A student asks which dental structures are neural crest-derived.',stem:'Which pair is neural crest-derived?',opts:['Ameloblasts and enamel rods','Odontoblasts and dental pulp','Trophoblast and blastocoel','Zona pellucida and corona radiata'],ans:1,exp:'Neural crest-derived ectomesenchyme contributes to odontoblasts and dental pulp.'},
+{topic:'Neural Crest',difficulty:'Foundational',case:'Neural crest cells are called the fourth germ layer in class.',stem:'Which process allows neural crest cells to detach and migrate?',opts:['Epithelial-to-mesenchymal transition','Acid etching','Cementogenesis','Enamel maturation'],ans:0,exp:'Neural crest cells undergo EMT to become migratory.'},
+{topic:'Neural Crest',difficulty:'Applied',case:'A craniofacial anomaly involves failure of neural crest migration.',stem:'Which syndrome is classically associated with this mechanism?',opts:['Treacher Collins syndrome','Turner syndrome only','Fetal alcohol syndrome only','Klinefelter syndrome only'],ans:0,exp:'Treacher Collins syndrome is associated with neural crest migration failure and craniofacial anomalies.'},
+{topic:'Neural Crest',difficulty:'Challenge',case:'A student says all tooth tissues are neural crest-derived.',stem:'Which structure is NOT neural crest-derived?',opts:['Dental pulp','Odontoblasts','Cementoblast lineage','Enamel'],ans:3,exp:'Enamel is formed by ameloblasts from oral ectoderm, not neural crest.'},
+{topic:'Body Folding',difficulty:'Foundational',case:'The embryo changes from a flat disc to a 3D form.',stem:'When does body folding mainly occur?',opts:['End of week 3 through week 4','Week 14–16 only','After eruption','At birth only'],ans:0,exp:'Body folding occurs at the end of week 3 through week 4.'},
+{topic:'Body Folding',difficulty:'Applied',case:'A folding defect causes failure of ventral body wall closure.',stem:'Which outcome is most consistent with abnormal body folding?',opts:['Ectopia cordis or ventral body wall defect','Enamel hypoplasia only','Taurodontism','Delayed eruption only'],ans:0,exp:'Folding defects can cause ventral body wall abnormalities and ectopia cordis.'},
+{topic:'Stomodeum',difficulty:'Foundational',case:'A primitive mouth depression appears around week 4.',stem:'What is this structure called?',opts:['Stomodeum','Blastocoel','Yolk sac','HERS'],ans:0,exp:'The stomodeum is the primitive oral cavity that appears around week 4.'},
+{topic:'Stomodeum',difficulty:'Challenge',case:'A diagram shows five prominences around the primitive mouth.',stem:'Which boundaries define the stomodeum?',opts:['Frontonasal, paired maxillary, paired mandibular prominences','Epiblast, hypoblast, yolk sac, amnion','Dental papilla, enamel organ, follicle','Cortex, medulla, capsule'],ans:0,exp:'The stomodeum is bounded by the frontonasal prominence superiorly, maxillary prominences laterally, and mandibular prominences inferiorly.'},
+{topic:'Tongue',difficulty:'Foundational',case:'A tongue development question asks for arch contribution.',stem:'The anterior two-thirds of the tongue mainly develops from which arch-derived swellings?',opts:['First arch lateral lingual swellings and tuberculum impar','Third pouch thymic tissue','Fourth arch laryngeal swelling','Dental follicle'],ans:0,exp:'The lateral lingual swellings and tuberculum impar from the first arch form anterior two-thirds of the tongue.'},
+{topic:'Tongue',difficulty:'Applied',case:'A patient has impaired tongue movement after hypoglossal nerve damage.',stem:'Most tongue muscles are derived from occipital somites and innervated by which nerve?',opts:['CN V','CN VII','CN IX','CN XII'],ans:3,exp:'Tongue skeletal muscles are from occipital somites and are supplied mainly by hypoglossal nerve CN XII.'},
+{topic:'Tongue',difficulty:'Challenge',case:'A question asks why tongue sensory innervation is complex.',stem:'Which statement best explains the pattern?',opts:['Sensory innervation reflects pharyngeal arch origins','All tongue sensation comes from CN XII','Taste buds are neural crest-derived','Tongue muscles form from dental lamina'],ans:0,exp:'Different arch contributions explain the different sensory pathways of the tongue.'},
+{topic:'Nasal Cavity',difficulty:'Foundational',case:'A membrane separates the nasal pit from the oral cavity.',stem:'When does the oronasal membrane normally rupture?',opts:['Week 6–7','Week 1 only','Week 14–16','After birth'],ans:0,exp:'The oronasal membrane ruptures around week 6–7, creating communication between nasal and oral cavities.'},
+{topic:'Nasal Cavity',difficulty:'Applied',case:'A newborn has bilateral failure of posterior nasal openings and respiratory distress.',stem:'What is the diagnosis?',opts:['Choanal atresia','Dens invaginatus','Taurodontism','Radicular cyst'],ans:0,exp:'Choanal atresia is failure of nasal cavity openings; bilateral cases are respiratory emergencies in newborns.'},
+{topic:'Palatogenesis',difficulty:'Foundational',case:'A student compares primary and secondary palate.',stem:'The secondary palate mainly arises from which structures?',opts:['Maxillary prominences/palatal shelves','Medial nasal prominences only','Dental papilla','Hypoblast'],ans:0,exp:'The secondary palate arises from palatal shelves of the maxillary prominences.'},
+{topic:'Palatogenesis',difficulty:'Applied',case:'A teratogen disrupts palatal shelf growth, elevation, and fusion.',stem:'Which time window is most relevant to secondary palate formation?',opts:['Weeks 7–10','Day 3–4','Week 2 only','After eruption'],ans:0,exp:'Secondary palate formation occurs mainly during weeks 7–10.'},
+{topic:'Palatogenesis',difficulty:'Challenge',case:'A fetus has micrognathia, posteriorly displaced tongue, and U-shaped cleft palate.',stem:'Which sequence best explains this finding?',opts:['Micrognathia → glossoptosis → blocked shelf elevation → cleft palate','Cavitation → blastocoel → implantation → cleft palate','Enamel hypoplasia → ameloblast loss → cleft palate','Ovulation → corpus luteum → cleft palate'],ans:0,exp:'Pierre Robin sequence starts with small mandible, causing tongue obstruction and failed palatal shelf elevation.'},
+{topic:'Palatogenesis',difficulty:'Applied',case:'Palatal shelves meet in the midline but the epithelial seam persists.',stem:'Which failed mechanism is most directly implicated?',opts:['Epithelial seam breakdown and apoptosis','Cleavage without growth','Trophoblast invasion','Sperm capacitation'],ans:0,exp:'Palatal fusion requires medial epithelial seam breakdown and apoptosis.'},
+{topic:'Integrated Dental',difficulty:'Applied',case:'A D1 student asks why early embryology matters for dentistry.',stem:'Which pairing is most accurate?',opts:['Neural crest cells → odontoblasts and craniofacial bones','Hypoblast → enamel rods','Blastocoel → cementum','Zona pellucida → PDL fibers'],ans:0,exp:'Neural crest cells contribute to odontoblasts and craniofacial skeletal structures.'},
+{topic:'Integrated Dental',difficulty:'Challenge',case:'A child with Down syndrome has delayed eruption, microdontia, missing teeth, periodontal disease, midface hypoplasia, and macroglossia.',stem:'Which embryologic/genetic category best explains the underlying condition?',opts:['Chromosomal abnormality from meiotic nondisjunction','Failure of dental x-ray shielding','Cementum overlap at CEJ','Localized injury to a primary tooth'],ans:0,exp:'Trisomy 21 commonly results from nondisjunction and has multiple craniofacial/dental associations.'},
+{topic:'Integrated Dental',difficulty:'Challenge',case:'A male patient with Klinefelter syndrome has enlarged pulp chambers and delayed eruption.',stem:'Which dental anomaly is especially associated?',opts:['Taurodontism','Choanal atresia','Cleft lip only','Enamel lamellae'],ans:0,exp:'Klinefelter syndrome is associated with taurodontism, delayed eruption, and increased caries susceptibility.'},
+{topic:'Integrated Dental',difficulty:'Applied',case:'A genetic defect affects ectodermal derivatives.',stem:'Which dental finding is most consistent with ectodermal dysplasia?',opts:['Hypodontia or anodontia','Oblique PDL fiber rupture','Jugular lymph sac failure','Ectopic pregnancy'],ans:0,exp:'Ectodermal dysplasia can produce hypodontia or anodontia because tooth epithelial development is affected.'}
+];
+function init(){document.getElementById('goalCount').innerText=goal;renderTeams();renderTopicSelect();newQuestion();updateProgress();renderLeaderboard();}
+function renderTeams(){const grid=document.getElementById('teamGrid'),pick=document.getElementById('teamPick');grid.innerHTML='';pick.innerHTML='';teams.forEach((t,i)=>{grid.innerHTML+=`<div class="team ${i===currentTeam?'active':''}"><div class="icon">${t.icon}</div><h3>${t.name}</h3><div class="score">${t.score}</div><div class="small">Streak: ${t.streak}</div></div>`;pick.innerHTML+=`<button class="pick ${i===currentTeam?'active':''}" onclick="setTeam(${i})">${t.icon} ${t.name}</button>`;});}
+function setTeam(i){currentTeam=i;renderTeams();}
+function renderTopicSelect(){const topics=['All',...new Set(Q.map(q=>q.topic))];document.getElementById('topic').innerHTML=topics.map(t=>`<option value="${t}">${t}</option>`).join('');}
+function pool(){let d=document.getElementById('difficulty').value,t=document.getElementById('topic').value;let p=Q.filter(q=>(d==='All'||q.difficulty===d)&&(t==='All'||q.topic===t));let unused=p.filter(q=>!asked.has(Q.indexOf(q)));return unused.length?unused:p;}
+function newQuestion(){answered=false;clearInterval(timerInt);document.getElementById('timer').innerText='--';document.getElementById('timer').classList.remove('low');let p=pool();currentQ=p[Math.floor(Math.random()*p.length)];asked.add(Q.indexOf(currentQ));document.getElementById('meta').innerHTML=`<span class="pill">🦷 ${currentQ.topic}</span><span class="pill blue">🧫 ${currentQ.difficulty}</span><span class="pill gold">🌱 Team: ${teams[currentTeam].name}</span>`;document.getElementById('caseBox').innerHTML=`<strong>Clinical stem:</strong> ${currentQ.case}`;document.getElementById('questionText').innerText=currentQ.stem;document.getElementById('feedback').style.display='none';const ans=document.getElementById('answers');ans.innerHTML='';currentQ.opts.forEach((o,i)=>{ans.innerHTML+=`<button class="answer" onclick="answer(${i},this)"><strong>${String.fromCharCode(65+i)}.</strong> ${o}</button>`});}
+function answer(i,btn){if(answered)return;answered=true;clearInterval(timerInt);const buttons=[...document.querySelectorAll('.answer')];buttons.forEach((b,idx)=>{b.classList.add('disabled');if(idx===currentQ.ans)b.classList.add('correct');});const fb=document.getElementById('feedback');if(i===currentQ.ans){teams[currentTeam].score++;teams[currentTeam].streak++;correctTotal++;fb.className='feedback';fb.innerHTML=`✅ <strong>Correct for ${teams[currentTeam].name}!</strong><br>${currentQ.exp}`;celebrateSmall();}else{teams[currentTeam].streak=0;btn.classList.add('incorrect');fb.className='feedback bad';fb.innerHTML=`❌ <strong>Not quite.</strong> Correct answer: <strong>${String.fromCharCode(65+currentQ.ans)}</strong>.<br>${currentQ.exp}`;}fb.style.display='block';updateProgress();renderTeams();renderLeaderboard();}
+function updateProgress(){document.getElementById('correctCount').innerText=correctTotal;let pct=Math.min(100,Math.round(correctTotal/goal*100));document.getElementById('barFill').style.width=pct+'%';document.getElementById('plant').innerText=correctTotal>=goal?'🌳':correctTotal>=Math.ceil(goal/2)?'🌿':'🌱';if(correctTotal>=goal){document.getElementById('badge').style.display='block';leafStorm();}}
+function renderLeaderboard(){let sorted=[...teams].sort((a,b)=>b.score-a.score);document.getElementById('leaderboard').innerHTML='<tr><th>Rank</th><th>Team</th><th>Score</th><th>Streak</th></tr>'+sorted.map((t,i)=>`<tr><td>${i+1}</td><td>${t.icon} ${t.name}</td><td>${t.score}</td><td>${t.streak}</td></tr>`).join('');}
+function resetGame(){teams.forEach(t=>{t.score=0;t.streak=0});currentTeam=0;correctTotal=0;asked.clear();document.getElementById('badge').style.display='none';renderTeams();updateProgress();renderLeaderboard();newQuestion();}
+function startTimer(s){clearInterval(timerInt);secondsLeft=s;tick();timerInt=setInterval(()=>{secondsLeft--;tick();if(secondsLeft<=0){clearInterval(timerInt);document.getElementById('timer').innerText='Time!';}},1000);}
+function tick(){let el=document.getElementById('timer');el.innerText=secondsLeft;el.classList.toggle('low',secondsLeft<=10&&secondsLeft>0);}
+function showPanel(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');}
+function celebrateSmall(){for(let i=0;i<8;i++){setTimeout(()=>makeLeaf(),i*70)}}
+function leafStorm(){for(let i=0;i<35;i++){setTimeout(()=>makeLeaf(),i*60)}}
+function makeLeaf(){let e=document.createElement('div');e.className='celebrateLeaf';e.innerText='🍃';e.style.left=Math.random()*100+'vw';e.style.animationDuration=(2.8+Math.random()*2.4)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5500)}
+init();
+</script>
+</body>
+</html>
